@@ -1,13 +1,14 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Realtek-RTL8852BE-blue?style=for-the-badge&logo=Linux&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Linux-✓-blue?style=for-the-badge&logo=Linux"/>
   <img src="https://img.shields.io/badge/Kernel-7.0-blueviolet?style=for-the-badge"/>
   <img src="https://img.shields.io/badge/5GHz-fixado-success?style=for-the-badge"/>
   <img src="https://img.shields.io/badge/400%20Mbps-estable-green?style=for-the-badge"/>
 </p>
 
-# 📶 Realtek RTL8852BE — Fix para Wi‑Fi inestable en 5 GHz
+# 📶 Realtek RTL8852BE — Fix de Wi‑Fi en 5 GHz para Linux
 
-> **Solución probada y verificada** para las desconexiones periódicas en la banda **5 GHz** de las tarjetas **Realtek RTL8852BE / RTL8852BE‑VT** (`rtw89_8852b*`), en **cualquier distribución Linux** (Ubuntu, Debian, Fedora, Arch…).
+> **Solución Linux probada y verificada** para las desconexiones periódicas en la banda **5 GHz** de las tarjetas **Realtek RTL8852BE / RTL8852BE‑VT** (driver `rtw89_8852b*`), en **cualquier distribución Linux** (Ubuntu, Debian, Fedora, Arch…).
 
 **✔️ Resultado real:** conexión **5 GHz a 400 Mbps**, **60 minutos continuos sin un solo corte**.
 
@@ -70,7 +71,7 @@ Probado y verificado en este equipo (hardware/software real):
 
 | Componente | Detalle |
 |---|---|
-| **Sistema** | Ubuntu (kernel `7.0.0-28-generic`) |
+| **Sistema** | **Linux** — Ubuntu (kernel `7.0.0-28-generic`) |
 | **Tarjeta Wi‑Fi** | Realtek RTL8852BE‑VT (PCIe 802.11ax) — `10ec:b520` / HP `103c:88e2` |
 | **Driver** | `rtw89_8852bte` (in‑kernel) |
 | **Firmware** | `rtw8852bt_fw.bin` v0.29.122.2 (actualizado) |
@@ -133,7 +134,7 @@ Restaura respaldos (incluido el firmware original), desactiva servicios y así v
 
 ## 📜 Licencia
 
-Proyecto **MIT** — úsalo/compártelo libremente con atribución.
+🔧 **Fix ajustado para Linux** (cualquier distro con `systemd` + NetworkManager). Hicencia MIT — úsalo/compártelo libremente con atribución.
 
 <p align="center">
   <b>¿Te solucionó el Wi‑Fi? Da una ⭐ y comparte 🙌</b>
