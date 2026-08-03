@@ -132,6 +132,14 @@ Restaura respaldos (incluido el firmware original), desactiva servicios y así v
 
 ---
 
+## ☕ Apoya el proyecto
+
+Este arreglo te ahorró horas de investigación (y dolores de cabeza con el Wi‑Fi). Si te funcionó, considera un pequeño **apoyo económico** para incentivar más soluciones así:
+
+[![Donar](https://img.shields.io/badge/Donar-Apoyar%20via%20PayPal-blue?style=for-the-badge&logo=Paypal&logoColor=white)](https://paypal.me/OmerLopez)
+
+Cualquier aporte se agradece 🙌 y ayuda a mantener y seguir mejorando este fix para la comunidad Linux.
+
 ## 📜 Licencia
 
 🔧 **Fix ajustado para Linux** (cualquier distro con `systemd` + NetworkManager). Hicencia MIT — úsalo/compártelo libremente con atribución.
