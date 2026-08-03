@@ -142,7 +142,7 @@ Cualquier aporte se agradece 🙌 y ayuda a mantener y seguir mejorando este fix
 
 ## 📜 Licencia
 
-🔧 **Fix ajustado para Linux** (cualquier distro con `systemd` + NetworkManager). Hicencia MIT — úsalo/compártelo libremente con atribución.
+🔧 **Fix ajustado para Linux** (cualquier distro con `systemd` + NetworkManager). Licencia MIT — úsalo/compártelo libremente con atribución.
 
 <p align="center">
   <b>¿Te solucionó el Wi‑Fi? Da una ⭐ y comparte 🙌</b>
