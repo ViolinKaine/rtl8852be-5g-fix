@@ -127,17 +127,19 @@ apply_band(){
 
 # -- 5) watchdog ---------------------------------------------------------------
 apply_watchdog(){
-  cat > /usr/local/bin/wifi-5g-stabilizer.sh <<'EOF'
+  cat > /usr/local/bin/wifi-5g-stabilizer.sh <<EOF
 #!/bin/bash
-IFC="wlo1"; CONN="AOC2"; LOG=/var/log/wifi-5g-stabilizer.log; COOLDOWN=15
+IFC="$WIFI"; CONN="$CONN"; LOG=/var/log/wifi-5g-stabilizer.log; COOLDOWN=15
 LASTACT=0
 while true; do
-  if ! iw dev "$IFC" link 2>/dev/null | grep -q Connected; then
-    now=$(date +%s)
-    if [ $((now - LASTACT)) -ge $COOLDOWN ]; then
-      echo "$(date '+%F %T') link perdido -> resincronizando" >> "$LOG"
-      nmcli device connect "$IFC" 2>>"$LOG" || nmcli connection up "${CONN:-AOC2}" 2>>"$LOG"
-      LASTACT=$now
+  if ! iw dev "\$IFC" link 2>/dev/null | grep -q Connected; then
+    now=\$(date +%s)
+    if [ \$((now - LASTACT)) -ge \$COOLDOWN ]; then
+      echo "\$(date '+%F %T') link perdido -> resincronizando" >> "\$LOG"
+      if ! nmcli device connect "\$IFC" 2>>"\$LOG"; then
+        [ -n "\$CONN" ] && nmcli connection up "\$CONN" 2>>"\$LOG"
+      fi
+      LASTACT=\$now
     fi
   fi
   sleep 7
@@ -170,7 +172,9 @@ do_check(){
   grep -q disable_ps_mode /etc/modprobe.d/rtw89.conf 2>/dev/null && ok "Power-save driver: OFF" || warn "Power-save driver: activo/ausente"
   [ "$(awk '/ExecStart/{print $NF}' /etc/systemd/system/wifi-regdom.service 2>/dev/null)" = "$REG" ] \
     && ok "Regdomain: $REG" || echo "Regdomain: (por defecto)"
-  echo "Ancho: $(iw dev "$WIFI" info 2>/dev/null | awk '/width/{print $2}')   Bitrate: $(iw dev "$WIFI" station dump 2>/dev/null | awk '/bitrate/{print $2; exit}')"
+  local WIDTH=$(iw dev "$WIFI" info 2>/dev/null | grep -oE 'width:\s*[0-9]+ MHz' | grep -oE '[0-9]+ MHz')
+  local BITRATE=$(iw dev "$WIFI" station dump 2>/dev/null | grep -m1 'bitrate:' | grep -oE '[0-9.]+ MBit/s')
+  echo "Ancho: ${WIDTH:-?}   Bitrate: ${BITRATE:-?}"
   systemctl is-active wifi-5g-stabilizer >/dev/null 2>&1 && ok "Watchdog: activo" || warn "Watchdog: inactivo"
   echo -e "\nVigila por si reaparece:  journalctl -f | grep -E 'DISCONNECTED|deauthenticating'"
 }
